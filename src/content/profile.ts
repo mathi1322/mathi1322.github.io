@@ -5,7 +5,7 @@ export const site = {
   url: 'https://mathi1322.github.io',
   title: 'Mathivanan S — Lead Full Stack Engineer, AI/LLM',
   description:
-    'Lead Full Stack Engineer with 5.5 years shipping SaaS and LLM-powered products for US clients. React, TypeScript, Python, Rails, PostgreSQL, OpenAI and Claude.',
+    'Lead Full Stack Engineer with 5+ years shipping SaaS and LLM-powered products for US clients. React, TypeScript, Python, Rails, PostgreSQL, OpenAI and Claude.',
 };
 
 export const person = {
@@ -24,14 +24,14 @@ export const person = {
   pitch:
     'I build LLM features that survive production — the prompt, the fallback, the validation, the queue behind it, and the UI on top.',
   summary: [
-    'Full stack engineer with 5.5 years building SaaS and AI products for US clients, promoted from QA to Lead at one company.',
+    'Full stack engineer with 5+ years building SaaS and AI products for US clients, promoted from QA to Lead at one company.',
     'Ships production LLM features: AI outreach email at 1,000–1,500 sends a day, document extraction with multi-model fallback, and natural-language querying over business data.',
     'Most recently led a team of 4 engineers as the technical bridge between US stakeholders and the India team.',
   ],
 };
 
 export const highlights = [
-  { value: '5.5 yrs', label: 'shipping for US clients' },
+  { value: '5+ yrs', label: 'shipping for US clients' },
   { value: '4×', label: 'promoted, QA → Lead' },
   { value: '4', label: 'engineers led' },
   { value: '40%+', label: 'faster dashboards via SQL tuning' },
@@ -151,6 +151,58 @@ export const roles: Role[] = [
   },
 ];
 
+// LinkedIn recommendations (Nov 2026), word for word. `highlight` must be an exact substring
+// of one paragraph in `full`; it is shown highlighted. Client companies stay unnamed.
+export const recommendationsUrl = 'https://www.linkedin.com/in/mathi-s/details/recommendations/';
+
+export type Recommendation = {
+  name: string;
+  initials: string;
+  title: string;
+  relation: string;
+  highlight: string;
+  full: string[];
+};
+
+export const recommendations: Recommendation[] = [
+  {
+    name: 'Josh Taylor',
+    initials: 'JT',
+    title: 'Project & Product Leader',
+    relation: 'US client-side lead on the bid management platform I led offshore',
+    highlight: 'Their ability to handle every detail with care and clear communication made our partnership incredibly seamless.',
+    full: [
+      'I had the pleasure of partnering with Mathi on a project, and I cannot recommend them highly enough. Throughout our time working together, Mathi consistently produced excellent work that significantly contributed to our goals. They demonstrated a deep understanding of our project needs and always delivered high-quality, impactful results.',
+      'Beyond their impressive output, Mathi is an absolute joy to work with. They are exceptionally kind, approachable, and remarkably responsible in managing their deliverables. Their ability to handle every detail with care and clear communication made our partnership incredibly seamless. Mathi’s strong work ethic and positive attitude make them a tremendous asset for any team or organization.',
+    ],
+  },
+  {
+    name: 'James Butler',
+    initials: 'JB',
+    title: 'Director, QA Engineering',
+    relation: 'Managed me directly on the US social media analytics platform',
+    highlight: 'He was someone I could depend on to take ownership of his work, work through challenges, and deliver results.',
+    full: [
+      'I had the pleasure of working with Mathi during his time at Drylogics, where he reported directly to me and was involved in both software engineering and quality assurance. Mathi is a talented and dedicated engineer who consistently delivered high-quality work. He demonstrated strong technical skills, attention to detail, and a commitment to ensuring the quality and reliability of the software he worked on.',
+      'In his QA responsibilities, Mathi brought a thoughtful and thorough approach to testing, identifying issues, and helping ensure that our applications met quality expectations. He was someone I could depend on to take ownership of his work, work through challenges, and deliver results. He approached his responsibilities with professionalism, a positive attitude, and a willingness to collaborate with others.',
+      'Mathi was a valuable member of my team, and I genuinely enjoyed working with him. I would highly recommend him to any organization looking for a skilled, dependable, and hardworking software engineer with a strong understanding of software quality.',
+    ],
+  },
+  {
+    name: 'Robinson Ponraj',
+    initials: 'RP',
+    title: 'Full Stack & Data Systems',
+    relation: 'Senior engineer at Drylogic Solutions',
+    highlight: 'the ability to think strategically while still moving fast',
+    full: [
+      'I’ve known Mathivanan since our college days, and having had the opportunity to work together professionally as well, I’ve seen firsthand the kind of drive and ambition they bring to everything they do.',
+      'What stands out about Mathivanan is the ability to think strategically while still moving fast. They’re a go-getter who isn’t afraid to take bold decisions, step up, and take ownership. They consistently look for ways to push boundaries, move things forward, and make things happen rather than settling for the status quo.',
+      'I particularly admire their ability to balance thoughtful decision-making with execution. It’s rare to find someone who combines that level of ambition, initiative, and willingness to take responsibility.',
+      'It’s been great knowing and working alongside them, and I genuinely look forward to seeing what they accomplish next. I highly recommend Mathivanan.',
+    ],
+  },
+];
+
 export const education = [
   { degree: 'M.Sc. Mathematics', school: 'Bharathiar University, Coimbatore', dates: '2016 – 2018', note: 'First class' },
   { degree: 'B.Sc. Mathematics', school: 'Government Arts College, Coimbatore', dates: '2013 – 2016', note: 'First class with distinction' },
@@ -202,6 +254,8 @@ export type Project = {
   shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
   /** Set false to keep a project on the portfolio but off the resume. */
   onResume?: boolean;
+  /** Set false to keep the project page but leave its card off the home page. */
+  onHome?: boolean;
 };
 
 export const projects: Project[] = [
@@ -373,6 +427,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'responses-api-migration',
+    onHome: false,
     name: 'Assistants → Responses API Migration',
     kind: 'Client work',
     tagline: 'Led the upgrade of a bid management platform’s AI services from OpenAI’s Assistants API to the Responses API.',

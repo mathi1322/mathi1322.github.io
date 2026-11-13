@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Flow from '../components/Flow.astro';
+import Recommendations from '../components/Recommendations.astro';
 import { person, highlights, roles, company, currentFocus, projects, skills, education } from '../content/profile';
 
 const base = import.meta.env.BASE_URL;
@@ -46,7 +47,7 @@ const ladder = ['Intern', 'QA Engineer', 'Full Stack', 'Senior', 'Lead'];
           <span><i class="human"></i>Human in the loop</span>
         </div>
         <div class="cards">
-          {projects.map((p) => (
+          {projects.filter((p) => p.onHome !== false).map((p) => (
             <a class="card" href={`${base}projects/${p.slug}/`}>
               <div class="card-top">
                 <span class="eyebrow">{p.kind}</span>
@@ -97,6 +98,14 @@ const ladder = ['Intern', 'QA Engineer', 'Full Stack', 'Senior', 'Lead'];
             </article>
           ))}
         </div>
+      </div>
+    </section>
+
+    <section id="recommendations">
+      <div class="wrap">
+        <p class="eyebrow">Recommendations</p>
+        <h2>What people I’ve worked with say</h2>
+        <Recommendations />
       </div>
     </section>
 
