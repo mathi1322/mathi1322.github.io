@@ -3,15 +3,15 @@
 
 export const site = {
   url: 'https://mathi1322.github.io',
-  title: 'Mathivanan S — Lead Full Stack Engineer, AI/LLM',
+  title: 'Mathivanan S — Senior Full Stack Engineer, AI/LLM',
   description:
-    'Lead Full Stack Engineer with 5+ years shipping SaaS and LLM-powered products for US clients. React, TypeScript, Python, Rails, PostgreSQL, OpenAI and Claude.',
+    'Senior Full Stack Engineer with 5+ years shipping SaaS and LLM-powered products for US clients. React, TypeScript, Python, Rails, PostgreSQL, OpenAI and Claude.',
 };
 
 export const person = {
   name: 'Mathivanan S',
   shortName: 'Mathi',
-  headline: 'Lead Full Stack Engineer · AI/LLM Products',
+  headline: 'Senior Full Stack Engineer · AI/LLM Products',
   location: 'Coimbatore, India',
   availability: 'Open to remote · Immediate joiner',
   email: 'mathiks1322@gmail.com',
@@ -52,11 +52,11 @@ export type Role = {
 
 // Since leaving Drylogic: shown above it in the experience timeline and on the resume.
 export const currentFocus = {
-  title: 'Upskilling and building my own AI products',
+  title: 'Independent: building AI products (CiteCheck, BillCheck, ScoreCheck)',
   dates: 'Aug 2026 – Present',
   bullets: [
-    'Keeping up with the latest AI tooling hands-on: OpenAI and Claude APIs, Gemini, Groq, structured outputs, multi-model fallback and AI search.',
-    'Designing and shipping small AI tools end to end: CiteCheck (live), BillCheck and ScoreCheck.',
+    'Designing and shipping AI tools end to end, from prompt and model choice to backend, UI and deployment: CiteCheck (live), BillCheck and ScoreCheck.',
+    'Building with OpenAI and Claude APIs, Gemini and Groq: structured outputs, multi-model fallback and AI search.',
   ],
 };
 
