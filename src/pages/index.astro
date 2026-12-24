@@ -47,7 +47,7 @@ const ladder = ['Intern', 'QA Engineer', 'Full Stack', 'Senior', 'Lead'];
           <span><i class="human"></i>Human in the loop</span>
         </div>
         <div class="cards">
-          {projects.filter((p) => p.onHome !== false).map((p) => (
+          {projects.filter((p) => p.onHome !== false && !p.alsoBuilding).map((p) => (
             <a class="card" href={`${base}projects/${p.slug}/`}>
               <div class="card-top">
                 <span class="eyebrow">{p.kind}</span>
@@ -59,10 +59,35 @@ const ladder = ['Intern', 'QA Engineer', 'Full Stack', 'Senior', 'Lead'];
               </div>
               <h3>{p.name}</h3>
               <p class="muted">{p.tagline}</p>
-              <Flow steps={p.flow} compact />
+              {p.flow && <Flow steps={p.flow} compact />}
             </a>
           ))}
         </div>
+
+        {projects.filter((p) => p.alsoBuilding).map((p) => (
+          <div class="also">
+            <p class="eyebrow">Also building</p>
+            <a class="card product" href={`${base}projects/${p.slug}/`}>
+              <div class="product-text">
+                <div class="card-top">
+                  <span class="eyebrow">{p.kind}</span>
+                  <span class="links">
+                    {p.status && <span class="badge">{p.status}</span>}
+                    <span class="arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+                <h3>{p.name}</h3>
+                <p class="muted">{p.tagline}</p>
+                <p class="muted">Beyond AI: mobile, database security, payment tracking and releases.</p>
+                {p.stack && <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>}
+              </div>
+              <div class="phones">
+                <img src={`${base}shots/mycircle360-home.jpg`} alt="MyCircle360 home screen with the week’s events and communities" width="540" height="1173" loading="lazy" decoding="async" />
+                <img src={`${base}shots/mycircle360-feed.jpg`} alt="MyCircle360 community feed with announcements and an event" width="540" height="1173" loading="lazy" decoding="async" />
+              </div>
+            </a>
+          </div>
+        ))}
       </div>
     </section>
 
@@ -196,6 +221,17 @@ const ladder = ['Intern', 'QA Engineer', 'Full Stack', 'Senior', 'Lead'];
   .card:hover .arrow { transform: translateX(3px); color: var(--accent); }
   .card h3 { font-size: 23px; }
   .card p { margin: 0; font-size: 15px; }
+
+  .also { margin-top: 40px; }
+  .also > .eyebrow { margin: 0 0 12px; }
+  .also .card { border-color: var(--line); padding: 0; overflow: hidden; }
+  .also .card:hover { border-color: var(--ink-3); }
+  .product-text { display: flex; flex-direction: column; gap: 12px; padding: 24px; }
+  .product-text .chips { margin-top: auto; padding-top: 8px; }
+  .phones { display: flex; justify-content: center; gap: 20px; height: 280px; padding: 28px 24px 0; overflow: hidden; background: #1e6b43; }
+  .phones img { width: min(170px, 46%); height: auto; align-self: flex-start; border-radius: 22px; box-shadow: 0 0 0 5px #15181a; }
+  .phones img:last-child { margin-top: 28px; }
+  @media (min-width: 760px) { .also .card { display: grid; grid-template-columns: 1.1fr 1fr; gap: 0; } .phones { height: 320px; } }
 
   .ladder { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
   .ladder li {

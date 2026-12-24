@@ -32,8 +32,12 @@ const next = projects[(i + 1) % projects.length];
       <div><h2>My role</h2><p>{p.role}</p></div>
     </div>
 
-    <h2 class="sec">How it works</h2>
-    <Flow steps={p.flow} />
+    {p.flow && (
+      <>
+        <h2 class="sec">How it works</h2>
+        <Flow steps={p.flow} />
+      </>
+    )}
 
     {p.shots && (
       <>

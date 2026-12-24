@@ -247,11 +247,16 @@ export type Project = {
   repoNote?: string;
   problem: string;
   role: string;
-  flow: { label: string; detail: string; tone?: 'ai' | 'guard' | 'human' }[];
+  /** Leave out to hide "How it works". */
+  flow?: { label: string; detail: string; tone?: 'ai' | 'guard' | 'human' }[];
   decisions?: { title: string; body: string }[];
   results?: string[];
   /** Screenshots under public/shots/, taken from sample data only. */
   shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  /** Where an unreleased project stands, e.g. "In testing". Shown as a badge on the home page. */
+  status?: string;
+  /** Show it in the "Also building" block under the AI projects instead of among their cards. */
+  alsoBuilding?: boolean;
   /** Set false to keep a project on the portfolio but off the resume. */
   onResume?: boolean;
   /** Set false to keep the project page but leave its card off the home page. */
@@ -423,6 +428,25 @@ export const projects: Project[] = [
     shots: [
       { src: 'shots/exam-review.jpg', alt: 'Review screen showing an unclear tick: answer key crop beside the matched response question, match score 0.89, and other likely matches', caption: 'Review before results: an unclear tick, shown beside its matched question (synthetic sample).', width: 1600, height: 866 },
       { src: 'shots/exam-results.jpg', alt: 'Results page: 15.0 marks out of 18, 10 correct, 1 wrong, 1 unanswered, with a table of every question', caption: 'Results: score, counts and every question’s match (synthetic sample).', width: 1600, height: 1203 },
+    ],
+  },
+  {
+    slug: 'mycircle360',
+    name: 'MyCircle360',
+    kind: 'Own project',
+    alsoBuilding: true,
+    status: 'In testing',
+    tagline: 'A private mobile app for clubs, housing societies and alumni groups to share news, plan events and track dues.',
+    summary:
+      'Community app for clubs and housing societies, in testing on Android and iOS. Product owner, responsible for all the code, with 4,700+ automated tests.',
+    stack: ['Flutter', 'Supabase', 'PostgreSQL', 'Next.js'],
+    repoNote: 'In testing · private code',
+    problem:
+      'Clubs and housing societies run on WhatsApp groups, phone calls and spreadsheets. Notices get buried, and the people in charge can’t easily tell who read them, who is coming or who has paid.',
+    role: 'Product owner, responsible for all the code: architecture, mobile app, backend, support portal, testing and releases. Friends help with product design, QA, business decisions and sales.',
+    results: ['Version 1.6.1, in testing on Android and iOS', 'First commit to 1.6.1 in under three months', '3,200+ database checks and 1,500+ app tests'],
+    shots: [
+      { src: 'shots/mycircle360-community.jpg', alt: 'Three phone screens: Home with the week’s events, a community feed with announcements and payments due, and chats', caption: 'Home, a community’s feed with dues, and chats (sample data).', width: 1600, height: 1190 },
     ],
   },
   {
