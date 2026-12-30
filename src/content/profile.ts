@@ -120,7 +120,7 @@ export const roles: Role[] = [
     engagements: [
       {
         product: 'A premium social media analytics platform (US client)',
-        stack: 'React, TypeScript, Ruby on Rails, PostgreSQL, Mixpanel',
+        stack: 'React, TypeScript, Node.js, Ruby on Rails, PostgreSQL, Mixpanel',
         bullets: [
           'Built data visualization features for global brands: follower demographics dashboards, a virtualized data table and a tag manager for categorizing brand posts and videos.',
           'Optimized PostgreSQL queries, making data visualizations load over 40% faster.',
@@ -220,7 +220,7 @@ export const skills: { group: string; items: string[] }[] = [
   },
   {
     group: 'Backend',
-    items: ['Python', 'FastAPI', 'Ruby on Rails', 'REST APIs', 'Kafka', 'Background jobs'],
+    items: ['Python', 'FastAPI', 'Ruby on Rails', 'Node.js', 'REST APIs', 'Kafka', 'Background jobs'],
   },
   {
     group: 'Data & cloud',
