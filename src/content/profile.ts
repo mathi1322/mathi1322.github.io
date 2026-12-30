@@ -108,7 +108,7 @@ export const roles: Role[] = [
         stack: 'Next.js, Supabase, React Native (Expo), AWS Amplify',
         bullets: [
           'Built the web platform end to end: location search over Google Places, business listings, user reviews, save and share, and meeting scheduling.',
-          'Designed a database-first cache for Google Places results with a 30-day TTL and a cleanup job (per Google Maps terms), cutting Maps API calls by an estimated 30–40% on repeat searches.',
+          'Designed a database-first cache for Google Places results with a 30-day TTL and a cleanup job, cutting Maps API calls by an estimated 30–40% on repeat searches.',
           'Built the React Native companion app for events, messaging, friend connections and live location sharing.',
         ],
       },
