@@ -244,6 +244,8 @@ export type Project = {
   stack?: string[];
   repo?: string;
   live?: string;
+  /** Button and resume text for `live`. Default to "Try it live" and "live demo". */
+  liveLabel?: string;
   repoNote?: string;
   problem: string;
   role: string;
@@ -253,7 +255,7 @@ export type Project = {
   results?: string[];
   /** Screenshots under public/shots/, taken from sample data only. */
   shots?: { src: string; alt: string; caption: string; width: number; height: number }[];
-  /** Where an unreleased project stands, e.g. "In testing". Shown as a badge on the home page. */
+  /** Where a project stands, e.g. "On Google Play". Shown as a badge on the home page. */
   status?: string;
   /** Show it in the "Also building" block under the AI projects instead of among their cards. */
   alsoBuilding?: boolean;
@@ -435,16 +437,18 @@ export const projects: Project[] = [
     name: 'MyCircle360',
     kind: 'Own project',
     alsoBuilding: true,
-    status: 'In testing',
-    tagline: 'A private mobile app for clubs, housing societies and alumni groups to share news, plan events and track dues.',
+    status: 'On Google Play',
+    live: 'https://play.google.com/store/apps/details?id=com.brewcodetech.mycircle360',
+    liveLabel: 'Google Play',
+    tagline: 'A mobile app where clubs, housing societies and alumni groups find members, run events and track dues.',
     summary:
-      'Community app for clubs and housing societies, in testing on Android and iOS. Product owner, responsible for all the code, with 4,700+ automated tests.',
+      'Community app for clubs and housing societies, live on Google Play in India, with the iPhone app to follow. Product owner, responsible for all the code, with 4,700+ automated tests.',
     stack: ['Flutter', 'Supabase', 'PostgreSQL', 'Next.js'],
-    repoNote: 'In testing · private code',
+    repoNote: 'Android, India · iPhone coming soon · private code',
     problem:
       'Clubs and housing societies run on WhatsApp groups, phone calls and spreadsheets. Notices get buried, and the people in charge can’t easily tell who read them, who is coming or who has paid.',
     role: 'Product owner, responsible for all the code: architecture, mobile app, backend, support portal, testing and releases. Friends help with product design, QA, business decisions and sales.',
-    results: ['Version 1.6.1, in testing on Android and iOS', 'First commit to 1.6.1 in under three months', '3,200+ database checks and 1,500+ app tests'],
+    results: ['Released on Google Play in India, iPhone app coming soon', 'First commit to 1.6.1 in under three months', '3,200+ database checks and 1,500+ app tests'],
     shots: [
       { src: 'shots/mycircle360-community.jpg', alt: 'Three phone screens: Home with the week’s events, a community feed with announcements and payments due, and chats', caption: 'Home, a community’s feed with dues, and chats (sample data).', width: 1600, height: 1190 },
     ],

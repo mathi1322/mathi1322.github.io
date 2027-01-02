@@ -21,7 +21,7 @@ const next = projects[(i + 1) % projects.length];
       <div class="meta">
         {p.stack && <div class="chips">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>}
         <div class="links">
-          {p.live && <a class="btn primary" href={p.live}>Try it live ↗</a>}
+          {p.live && <a class="btn primary" href={p.live}>{p.liveLabel ?? 'Try it live'} ↗</a>}
           {p.repo ? <a class="btn" href={p.repo}>View code on GitHub ↗</a> : p.repoNote && <span class="note">{p.repoNote}</span>}
         </div>
       </div>

@@ -52,7 +52,7 @@ const host = site.url.replace('https://', '');
     <h2>Projects</h2>
     {sideProjects.map((p) => (
       <div class="role">
-        <p class="rt"><span><strong>{p.name}</strong>{p.stack && <>{' · '}<span class="stk">{p.stack.join(', ')}</span></>}</span><span class="r">{p.live ? <a href={p.live}>live demo</a> : p.repo && <a href={p.repo}>GitHub</a>}</span></p>
+        <p class="rt"><span><strong>{p.name}</strong>{p.stack && <>{' · '}<span class="stk">{p.stack.join(', ')}</span></>}</span><span class="r">{p.live ? <a href={p.live}>{p.liveLabel ?? 'live demo'}</a> : p.repo && <a href={p.repo}>GitHub</a>}</span></p>
         <ul><li>{p.summary ?? p.tagline}</li>{p.how && <li>{p.how}</li>}</ul>
       </div>
     ))}
